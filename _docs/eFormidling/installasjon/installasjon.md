@@ -444,15 +444,20 @@ dette.
 | management.endpoints.web.exposure.include | Angir hvilke støttetjenester som skal være tilgjengelige (`*` for alle eller kommaseparert liste) | health,info,metrics,prometheus,caches,logfile,loggers (`*` til og med v4.2.1)      |
 | management.endpoint.health.show-details   | Angir om helseendepunktet skal vise detaljer utover enkel status (`always` eller `never`)         | always                                                                             |
 
-##### Automatisk oppgradering (KOSMOS) krever `shutdown`
+##### Automatisk oppgradering (KOSMOS) og `shutdown`
 {: #støttetjenester-kosmos}
 
-[Automatisk oppgradering](automatisk_oppgradering) krever at støttetjenestene `info`, `health` og `shutdown` er
-tilgjengelige. KOSMOS stopper integrasjonspunktet via `/manage/shutdown` når det skal oppgraderes.
+[Automatisk oppgradering](automatisk_oppgradering) krever at støttetjenestene `info` og `health` er tilgjengelige.
+KOSMOS stopper integrasjonspunktet via `/manage/shutdown` når det skal oppgraderes, dersom `shutdown` er åpen.
 
-**Fra v4.2.2 er ikke `shutdown` med i standardverdien.** Bruker du KOSMOS, må du derfor selv legge til `shutdown` i
-`integrasjonspunkt-local.properties`. Ellers klarer ikke KOSMOS å stoppe integrasjonspunktet, og oppgraderingen kan
-feile.
+**Fra v4.2.2 er ikke `shutdown` med i standardverdien.** Hva det betyr, avhenger av KOSMOS-versjonen:
+
+- **KOSMOS v5:** Uten `shutdown` stopper KOSMOS selv prosessen den startet. På Windows skjer det uten ryddig
+  nedstenging. Vi anbefaler derfor fortsatt å åpne `shutdown`.
+- **KOSMOS v4:** `shutdown` er påkrevd. Ellers klarer ikke KOSMOS å stoppe integrasjonspunktet, og oppgraderingen
+  kan feile.
+
+Se [Åpne shutdown-endepunktet i integrasjonspunktet](automatisk_oppgradering#shutdown-endepunkt) for detaljer.
 
 Eksempel som beholder standardverdien og legger til `shutdown`:
 

@@ -37,8 +37,15 @@ Når du har oppgradert Integrasjonpunktet og verifisert at det fungerer, kan du 
 installere KOSMOS for samme versjon som Integrasjonspunktet.  Kosmos vil da automatisk
 laste ned og oppgradere når det kommer patcher.
 
-Kosmos v4 (tilpasset Integrasjonspunkt v4) kan lastes ned fra :
-> [**KOSMOS 4.0.0 (JAR)**](https://github.com/felleslosninger/efm-kosmos/releases)
+Kosmos v5 (tilpasset Integrasjonspunkt v4) kan lastes ned fra :
+> [**KOSMOS 5.0.0 (JAR)**](https://github.com/felleslosninger/efm-kosmos/releases/tag/v5.0.0)
+
+Her finner du alle [release notes og artifakter](https://github.com/felleslosninger/efm-kosmos/releases) for KOSMOS.
+
+{% include note.html content="Skal du oppgradere fra KOSMOS 4.0.0? Les [Oppgradere fra KOSMOS v4 til v5](../installasjon/automatisk_oppgradering#oppgradere-til-kosmos-v5) først. Blant annet må integrasjonspunktet stoppes manuelt én gang, og noen properties har fått nye navn." %}
+
+Forrige versjon, Kosmos v4 (tilpasset Integrasjonspunkt v4), kan lastes ned fra :
+> [**KOSMOS 4.0.0 (JAR)**](https://github.com/felleslosninger/efm-kosmos/releases/tag/v4.0.0)
 
 Gammel versjon av Kosmos v2 (tilpasset Integrasjonspunkt v2) kan lastes ned fra :
 > [**KOSMOS 2.0.0 (JAR)**](https://github.com/felleslosninger/efm-kosmos/packages/2676735?version=2.0.0)
@@ -51,9 +58,11 @@ Dette gjøres med [GnuPG](https://gnupg.org/).
 1. Last ned `kosmos-vX.Y.Z.jar` og tilhørende signaturfil `kosmos-vX.Y.Z.jar.asc` fra [releases](https://github.com/felleslosninger/efm-kosmos/releases),
    og last ned [eFormidlings offentlige kodesigneringsnøkkel](#eformidlings-offentlige-kodesigneringsnøkkel).
 
-2. Importer den offentlige nøkkelen i nøkkelringen din:
+2. Sjekk at fingeravtrykket til nøkkelen er `AEF2 7AA6 948A 3856 932A  F98E CA56 4339 3753 ECE3`, og importer den
+   offentlige nøkkelen i nøkkelringen din:
 
    ```console
+   $ gpg --show-keys --with-fingerprint eformidling-key.asc
    $ gpg --import eformidling-key.asc
    ```
 

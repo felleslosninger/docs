@@ -39,15 +39,16 @@ Automatisk oppgradering er i grove trekk slik:
 Konfigurasjon av automatisk oppgradering føreset:
 
 - [Installasjon av integrasjonspunktet](installasjon) og bruk av Java (vil ikkje fungera med Docker/Container)
-- Støttetenestene `info`, `health` og `shutdown` er tilgjengelege i integrasjonspunktet. Frå integrasjonspunkt v4.2.2
-  er ikkje `shutdown` open som standard, og **må opnast i `integrasjonspunkt-local.properties`**. Sjå
-  [Opna shutdown-endepunktet i integrasjonspunktet](#shutdown-endepunkt)
-- Java 21 for Kosmos v4. Kommandoen `java` må vera tilgjengeleg på PATH for brukaren som køyrer Kosmos, sidan Kosmos
-  startar integrasjonspunktet med `java -jar`
+- Støttetenestene `info` og `health` er tilgjengelege i integrasjonspunktet, og helst også `shutdown`. Frå
+  integrasjonspunkt v4.2.2 er ikkje `shutdown` open som standard, og må opnast i `integrasjonspunkt-local.properties`.
+  Med Kosmos v4 er `shutdown` påkravd. Sjå [Opna shutdown-endepunktet i integrasjonspunktet](#shutdown-endepunkt)
+- Java 21 for Kosmos v5 og v4. Kommandoen `java` må vera tilgjengeleg på PATH for brukaren som køyrer Kosmos, sidan
+  Kosmos startar integrasjonspunktet med `java -jar`
 - Utgåande HTTPS (port 443) frå serveren til `github.com` og `raw.githubusercontent.com`. Kosmos hentar versjonsliste,
   JAR-fil, sjekksum og signatur derfrå. GitHub vidaresender nedlasting av release-filer til eit eige domene
   (`release-assets.githubusercontent.com`), som også må vera ope. Kosmos må nå GitHub kvar gong integrasjonspunktet
-  skal startast, ikkje berre ved oppgradering
+  skal startast, ikkje berre ved oppgradering. Brukar du ein intern spegel (`kosmos.java-archive-repository-url`),
+  må Kosmos nå spegelen i staden, og spegelen må tilby `.jar`, `.jar.asc` og `.jar.sha1` for kvar versjon
 
 ## Opna shutdown-endepunktet i integrasjonspunktet
 {: #shutdown-endepunkt}
@@ -63,12 +64,21 @@ management.endpoints.web.exposure.include=health,info,metrics,prometheus,caches,
 ```
 
 - Verdien erstattar standardverdien. Støttetenester du ikkje tek med i lista, vert utilgjengelege. Kosmos treng
-  `info`, `health` og `shutdown`.
+  `info` og `health`, og brukar `shutdown` når det er ope.
 - Har du alt sett `management.endpoints.web.exposure.include` til ei eiga liste, legg til `shutdown` i den.
 - Start integrasjonspunktet på nytt etter endringa.
 
-Utan `shutdown` klarer ikkje Kosmos å stoppa integrasjonspunktet som køyrer. Den nye versjonen kan då ikkje starta,
-t.d. fordi porten eller databasen framleis er i bruk, og oppgraderinga feilar.
+Kva som skjer utan `shutdown`, avheng av Kosmos-versjonen:
+
+- **Kosmos v5:** Kosmos stoppar i staden prosessen han sjølv starta. På Linux og macOS får integrasjonspunktet
+  60 sekund på å avslutta ryddig. På Windows vert prosessen avslutta med ein gong, utan ryddig nedstenging. Eit
+  integrasjonspunkt som er starta utanfor Kosmos, kan Kosmos berre stoppa via `shutdown`. Sjå
+  [Stopp av gammalt integrasjonspunkt](#stopp-av-gammalt-integrasjonspunkt).
+- **Kosmos v4:** Kosmos klarer ikkje å stoppa integrasjonspunktet som køyrer. Den nye versjonen kan då ikkje starta,
+  t.d. fordi porten eller databasen framleis er i bruk, og oppgraderinga feilar.
+
+Me tilrår å opna `shutdown` også med Kosmos v5, særleg på Windows. Då får integrasjonspunktet avslutta ryddig ved kvar
+oppgradering.
 
 Sjå også [Støttetenester](installasjon#støttetjenester) i installasjonsrettleiinga.
 
@@ -85,6 +95,7 @@ Automatisk oppgradering av integrasjonspunktet vert konfigurert ved hjelp av to 
 
 eFormidling tilrår å verifisera at `kosmos-[versjon].jar` er frå Digitaliseringsdirektoratet.
 
+- [Verifisere signaturen til KOSMOS manuelt](../Introduksjon/last_ned#verifisere-signaturen-til-kosmos-manuelt)
 - [Hvordan verifiserer jeg at jar-filen er fra Digitaliseringsdirektoratet?](../Selvhjelp/sporsmal_og_svar#hvordan-verifiserer-jeg-at-jar-filen-er-fra-digitaliseringsdirektoratet)
 
 Når du er ferdig, skal strukturen på området sjå slik ut:
@@ -119,15 +130,15 @@ Det er også mogleg å starta og stoppa integrasjonspunktet manuelt:
 
 ## Minimumskonfigurasjon
 
-| **Eigenskap**                         | **Beskriving**                                                                                    | **Standardverdi**        |
-|---------------------------------------|---------------------------------------------------------------------------------------------------|--------------------------|
-| kosmos.integrasjonspunkt.baseURL      | Vert og port til integrasjonspunktet ditt                                                         | http://localhost:9093    |
-| difi.move.org.number                  | Påkravd. Same organisasjonsnummer som i integrasjonspunkt-local.properties                        | (ingen)                  |
-| kosmos.mail.recipient                 | Valfri. Få varsel på e-post når Kosmos har forsøkt ei oppdatering                                 | (ingen)                  |
-| kosmos.mail.from                      | Avsendar av varsel                                                                                | (ingen)                  |
-| spring.mail.host                      | SMTP-serveren din for utsending av e-post                                                         | (ingen)                  |
-| spring.mail.port                      | Port som SMTP-serveren din nyttar                                                                 | (ingen)                  |
-| kosmos.verification.publicKeyPaths[0] | Den offentlege nøkkelen til Digitaliseringsdirektoratet, for å verifisera signaturen på .jar-fila | file:eformidling-key.asc |
+| **Eigenskap**                         | **Beskriving**                                                                                    | **Standardverdi**                    |
+|---------------------------------------|---------------------------------------------------------------------------------------------------|--------------------------------------|
+| kosmos.integrasjonspunkt.baseURL      | Vert og port til integrasjonspunktet ditt                                                         | http://localhost:9093                |
+| difi.move.org.number                  | Påkravd. Same organisasjonsnummer som i integrasjonspunkt-local.properties                        | (ingen)                              |
+| kosmos.mail.recipient                 | Valfri. Få varsel på e-post når Kosmos har forsøkt ei oppdatering                                 | (ingen)                              |
+| kosmos.mail.from                      | Avsendar av varsel                                                                                | (ingen)                              |
+| spring.mail.host                      | SMTP-serveren din for utsending av e-post                                                         | (ingen)                              |
+| spring.mail.port                      | Port som SMTP-serveren din nyttar                                                                 | (ingen)                              |
+| kosmos.verification.publicKeyPaths[0] | Den offentlege nøkkelen til Digitaliseringsdirektoratet, for å verifisera signaturen på .jar-fila | file:${user.dir}/eformidling-key.asc |
 
 Døme:
 
@@ -300,13 +311,22 @@ Ei JAR-fil som ikkje kan verifiserast vert aldri starta, og ei ny nedlasting som
 
 Er den offentlege nøkkelen utgått eller tilbakekalla, kan ingen JAR-filer verifiserast. Integrasjonspunktet vert då ikkje starta, heller ikkje ved rollback. Last ned gjeldande nøkkel frå [dokumentasjonen vår](../Introduksjon/last_ned#eformidlings-offentlige-kodesigneringsnøkkel) og erstatt nøkkelfila.
 
-JAR-fila vert i tillegg verifisert på nytt før kvar oppstart, også ved rollback og når ein tidlegare brukt versjon vert starta oppatt. Signaturen vert lasta ned frå GitHub kvar gong og vert ikkje lagra lokalt. Det betyr at KOSMOS må nå GitHub for å kunna starta integrasjonspunktet. Etter oppstart vert SHA-256 for JAR-fila samanlikna med innhaldet som vart verifisert. Er fila endra, vert integrasjonspunktet stoppa.
+JAR-fila vert i tillegg verifisert på nytt før kvar oppstart, også ved rollback og når ein tidlegare brukt versjon vert starta oppatt. Signaturen vert lasta ned frå nedlastingsadressa (GitHub, eller spegelen i ```kosmos.java-archive-repository-url```) kvar gong og vert ikkje lagra lokalt. Det betyr at KOSMOS må nå nedlastingsadressa for å kunna starta integrasjonspunktet. Etter oppstart vert SHA-256 for JAR-fila samanlikna med innhaldet som vart verifisert. Er fila endra, vert integrasjonspunktet stoppa.
 
 Dersom namnet på nøkkel-fila har vorte endra, eller brukarane ønskjer å legga den offentlege nøkkelen i ei anna mappe, må dei setja ein konfigurasjonsverdi: ```kosmos.verification.publicKeyPaths[0]```. Talet i klammeparentes er påkravd fordi publicKeyPaths er ei liste - noko me nyttar oss av i overgangsperiodar når ein nøkkel er i ferd med å gå ut på tid. To offentlege nøklar med tilhøyrande fingeravtrykk vil då vera publiserte i Digdir sin dokumentasjon, og brukarane må setja publicKeyPaths[0] og -[1] for å bruka begge til å verifisera integrasjonspunkt-distribusjonar.
 
 ### Stopp av gammalt integrasjonspunkt
+{: #stopp-av-gammalt-integrasjonspunkt}
 
-Dersom valideringa av den nye versjonen passerer, vert eit ev. køyrande integrasjonspunkt stoppa via ein førespurnad til shutdown-endepunktet. Endepunktet må vera opna i integrasjonspunktet, sjå [Opna shutdown-endepunktet i integrasjonspunktet](#shutdown-endepunkt). Deretter sjekkar KOSMOS helse-endepunktet inntil status ikkje lenger returnerer “UP” eller operasjonen timar ut. Innstillingane ```kosmos.shutdown-retries``` og ```kosmos.shutdown-poll-interval-in-ms``` har sentrale rollar i denne funksjonaliteten. Dersom integrasjonspunktet ikkje stoppar innan det resulterande vindauget, loggar KOSMOS ei åtvaring om at den ikkje kunne stoppa integrasjonspunktet, og forsøker likevel å starta den nye versjonen. Det kan då henda at den nye versjonen ikkje startar, t.d. fordi porten eller databasen framleis er i bruk.
+Dersom valideringa av den nye versjonen passerer, vert eit ev. køyrande integrasjonspunkt stoppa. KOSMOS v5 gjer dette slik:
+
+1. KOSMOS sender ein førespurnad til shutdown-endepunktet (```kosmos.integrasjonspunkt.shutdownURL```). Vert førespurnaden akseptert, sjekkar KOSMOS helse-endepunktet inntil status ikkje lenger returnerer “UP” eller operasjonen timar ut. Innstillingane ```kosmos.shutdown-retries``` og ```kosmos.shutdown-poll-interval-in-ms``` styrer dette. Frå integrasjonspunkt v4.2.2 er endepunktet ikkje ope som standard, sjå [Opna shutdown-endepunktet i integrasjonspunktet](#shutdown-endepunkt).
+2. Feilar dette, stoppar KOSMOS prosessen han sjølv starta. Prosess-ID og starttid ligg i fila `integrasjonspunkt.pid` i ```kosmos.integrasjonspunkt.home```, slik at prosessen vert funnen også etter at KOSMOS er starta på nytt. På Linux og macOS får prosessen 60 sekund på å avslutta ryddig før han vert drepen. På Windows vert han avslutta med ein gong, utan ryddig nedstenging.
+3. Svarar den gamle versjonen framleis på helse-endepunktet, vert den nye versjonen **ikkje** starta. Synkroniseringa stoppar med ein ERROR i loggen, og dersom e-postvarsling er sett opp, vert det sendt e-post med emnet `Upgrade FAILED integrasjonspunkt-<versjon>.jar`. Stopp då integrasjonspunktet manuelt. KOSMOS prøver igjen ved neste synkronisering.
+
+Eit integrasjonspunkt som er starta utanfor KOSMOS, eller av KOSMOS v4 eller eldre (som ikkje skriv `integrasjonspunkt.pid`), kan KOSMOS berre stoppa via shutdown-endepunktet.
+
+KOSMOS v4 brukar berre shutdown-endepunktet. Stoppar ikkje integrasjonspunktet, loggar KOSMOS v4 ei åtvaring og forsøker likevel å starta den nye versjonen. Det kan då henda at den nye versjonen ikkje startar, t.d. fordi porten eller databasen framleis er i bruk.
 
 ### Oppstart av ny versjon
 
@@ -439,7 +459,40 @@ java -jar kosmos-vX.Y.Z.jar --spring.profiles.active=staging --spring.config.add
 * For å køyra med produksjonsprofil: Erstatt 'staging' med 'production' i linjene ovanfor.
 * Innstillingane må stå etter JAR-fila og starta med `--`. Utan `--spring.profiles.active` køyrer både KOSMOS og integrasjonspunktet med staging-profil.
 
-Når denne kommandoen er køyrt, vert PID-en til prosessen returnert. Denne kan nyttast dersom du treng å stoppa prosessen. (Kan også finnast vha. htop eller top.) Integrasjonspunktet startar som ein eigen Java-prosess, og vert ikkje stoppa dersom KOSMOS-prosessen (eller Windows-tenesta som omsluttar den) stoppar.
+Når denne kommandoen er køyrt, vert PID-en til prosessen returnert. Denne kan nyttast dersom du treng å stoppa prosessen. (Kan også finnast vha. htop eller top.) Integrasjonspunktet startar som ein eigen Java-prosess, og vert ikkje stoppa dersom KOSMOS-prosessen (eller Windows-tenesta som omsluttar den) stoppar. KOSMOS v5 finn prosessen att via `integrasjonspunkt.pid` når KOSMOS vert starta på nytt.
+
+## Oppgradera frå KOSMOS v4 til v5
+{: #oppgradere-til-kosmos-v5}
+
+KOSMOS v5 er framleis tilpassa Integrasjonspunkt v4, og krev framleis Java 21. Gjer slik når du oppgraderer frå KOSMOS 4.0.0:
+
+1. Last ned `kosmos-v5.0.0.jar` og `kosmos-v5.0.0.jar.asc` frå [Last ned](../Introduksjon/last_ned#kosmos), og
+   [verifiser signaturen](../Introduksjon/last_ned#verifisere-signaturen-til-kosmos-manuelt).
+2. Har du sett nokon av desse innstillingane i `kosmos-local.properties`, må du endra namna. Dei gamle namna vert
+   ignorerte utan feilmelding, og standardverdien vert då brukt:
+
+   | Før (KOSMOS v4)                         | No (KOSMOS v5)                                         |
+   |-----------------------------------------|--------------------------------------------------------|
+   | `kosmos.mavenCentral`                   | `kosmos.java-archive-repository-url`                   |
+   | `kosmos.mavenCentralConnectTimeoutInMs` | `kosmos.java-archive-repository-connect-timeout-in-ms` |
+   | `kosmos.mavenCentralReadTimeoutInMs`    | `kosmos.java-archive-repository-read-timeout-in-ms`    |
+
+3. Brukar du ein intern spegel, må han tilby `.jar`, `.jar.asc` og `.jar.sha1` for kvar versjon. KOSMOS v5 må nå
+   nedlastingsadressa kvar gong integrasjonspunktet skal startast, også ved rollback. Sjå
+   [Validering av nedlasta artefakt](#validering-av-nedlasta-artefakt).
+4. Stopp KOSMOS v4.
+5. **Stopp integrasjonspunktet manuelt éin gong** (gjeld integrasjonspunkt 4.2.2 og nyare, når `shutdown` ikkje er
+   opna i `integrasjonspunkt-local.properties`). KOSMOS v5 kan ikkje stoppa ein prosess som KOSMOS v4 starta utan
+   `shutdown`, og startar ikkje ein ny versjon så lenge den gamle køyrer. Sjå
+   [Stopp av gammalt integrasjonspunkt](#stopp-av-gammalt-integrasjonspunkt).
+6. Byt ut `kosmos-v4.0.0.jar` med `kosmos-v5.0.0.jar` i oppstartskommandoen eller i konfigurasjonen for Windows-tenesta,
+   og start KOSMOS v5.
+
+Krava til signatur og nøkkel er også strengare i KOSMOS v5. Signaturar med SHA-1 eller andre svake hash-algoritmar vert
+avviste, og det same gjeld utgåtte og tilbakekalla nøklar. Eksisterande releasar av integrasjonspunktet oppfyller
+krava, så dette krev ingenting av deg så lenge du brukar [gjeldande offentleg nøkkel](../Introduksjon/last_ned#eformidlings-offentlige-kodesigneringsnøkkel).
+
+Alle endringane i KOSMOS v5 står i [endringsloggen](../Oppgradering/endringslogg#kosmos-500).
 
 ## Endringar frå KOSMOS v1.x
 
