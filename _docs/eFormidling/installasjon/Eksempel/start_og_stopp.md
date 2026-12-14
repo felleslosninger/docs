@@ -23,7 +23,7 @@ Integrasjonspunktet kan også installeres som en tjeneste på server. For å gj�
 Dokumentasjonen på programvaren du trenger ligger [på github](https://github.com/kohsuke/winsw). Du trenger to filer: .exe -filen fra dette programmet og en egen .xml-fil for å fortelle .exe -filen hvilke innstillinger som skal brukes. Dette er samme konseptet som [einnsyn-klient installasjonen er basert på](https://docs.digdir.no/docs/eInnsyn/). 
 
 1. Last ned Winsw.exe [her](https://github.com/kohsuke/winsw/releases). Mer informasjon om hvilken versjon du skal velge står [her: Supported .NET versions](https://github.com/kohsuke/winsw#user-content-supported-net-versions). Om du er usikker på hvilken .NET versjon du har, [les her](https://support.microsoft.com/nb-no/help/318785/how-to-determine-which-versions-and-service-pack-levels-of-the-microso)
-2. Last ned konfigurasjonsfila vår for [testmkosmosiljø]({{site.baseurl}}/resources/eformidling/integrasjonspunkt-staging.xml) eller [produksjonsmiljø]({{site.baseurl}}/resources/eformidling/integrasjonspunkt-prod.xml)
+2. Last ned konfigurasjonsfila vår for [testmiljø]({{site.baseurl}}/resources/eformidling/integrasjonspunkt-staging.xml) eller [produksjonsmiljø]({{site.baseurl}}/resources/eformidling/integrasjonspunkt-prod.xml)
 3. Endre navn på .exe fila og xml-filene til de navnene du ønsker. For eksempel integrasjonspunkt-service.exe og integrasjonspunkt-service.xml. (begge må ha samme navn)
 4. Legg begge disse filene i integrasjonspunktmappa di.
 5. Endre versjonsnummeret på integrasjonspunkt-%versjonsnr%.jar til å være lik din versjon
@@ -199,7 +199,7 @@ Om du har alt i samme katalog treng du kun endre versjonsnamnet "X.Y.Z" frå fø
   
   <!-- Path to the executable, which should be started -->
   <executable>java</executable>
-    <arguments>-jar %BASE%\kosmos-X.Y.Z.jar --spring.profiles.active=production --spring.config.additional-location=file:%BASE%\integrasjonspunkt-local.properties</arguments>
+    <arguments>-jar %BASE%\kosmos-vX.Y.Z.jar --spring.profiles.active=production --spring.config.additional-location=file:%BASE%\integrasjonspunkt-local.properties</arguments>
   <logpath>%BASE%\kosmos-logs</logpath>
   
   <log mode="roll-by-size">
@@ -210,7 +210,7 @@ Om du har alt i samme katalog treng du kun endre versjonsnamnet "X.Y.Z" frå fø
 ```
 *[Last ned konfigurasjonsfila her]({{site.baseurl}}/resources/eformidling/kosmos-service.xml)*
 
-> **Merk:** Visst du har mellomrom i mappenamn i stien bør du endre %BASE% til absolutt sti. Døme: *C:\\"kosmos app"\\sti\\til\\her\\kosmos.X.Y.Z.jar*
+> **Merk:** Visst du har mellomrom i mappenamn i stien bør du endre %BASE% til absolutt sti. Døme: *C:\\"kosmos app"\\sti\\til\\her\\kosmos-vX.Y.Z.jar*
 
 Døme: No bør du ha desse filene i liggande i mappa.
     
@@ -220,10 +220,10 @@ Døme: No bør du ha desse filene i liggande i mappa.
 For å starte frå kommandolinja kan du bruke følgande kommando:
 
 **I produksjon**
-```java -jar -Dspring.profiles.active=production kosmos-x.y.z.jar```
+```java -jar -Dspring.profiles.active=production kosmos-vX.Y.Z.jar```
 
 **I staging**
-```java -jar -Dspring.profiles.active=staging kosmos-x.y.z.jar```
+```java -jar -Dspring.profiles.active=staging kosmos-vX.Y.Z.jar```
 
 ### Starte i Linux
 For å starte kan ein bruke samme kommando som over, men om ein ynskjer å starte KOSMOS som ei bakgrunnsteneste kan ein legge på ein ampersand på slutten av kommandoen. Her treng du sjølvsagt ikkje wrapper filene som vist på biletet over, men heller ha ein mappestruktur som liknar på dette: 
@@ -231,6 +231,6 @@ For å starte kan ein bruke samme kommando som over, men om ein ynskjer å start
 ![Filer for å køyre applikasjon i linux]({{site.baseurl}}/images/eformidling/kosmos-linux-filer.PNG)
 
 Døme:
-```java -jar -Dspring.profiles.active=staging kosmos-x.y.z.jar &```
+```java -jar -Dspring.profiles.active=staging kosmos-vX.Y.Z.jar &```
 
 Like etter at kommandoen er eksekvert vil du få returnert ein PID for prosessen. Denne kan nyttast om du treng å stoppe prosessen. Du vil også kunne finne den ved å bruke *htop* og sjå etter kommandoen, eller i *top* og stenge ned java prosessen. Integrasjonspunktet startar som eigen Java-prosess. 

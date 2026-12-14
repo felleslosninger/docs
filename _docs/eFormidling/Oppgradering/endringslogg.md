@@ -1446,6 +1446,52 @@ Støtte for avtalt-melding i eFormidling. Krever også minimum Integrasjonspunkt
 
 ## KOSMOS
 
+### KOSMOS 5.0.0
+
+14.12.2026
+
+Ny hovedversjon der det meste handler om sikkerhet. Fortsatt tilpasset Integrasjonspunkt v4, og krever fortsatt Java 21.
+Se [Oppgradere fra KOSMOS v4 til v5](../installasjon/automatisk_oppgradering#oppgradere-til-kosmos-v5) før du oppgraderer.
+
+- **Berører deg som oppgraderer fra KOSMOS 4.0.0**
+  - Stopp integrasjonspunktet manuelt én gang før du starter KOSMOS 5.0.0 (gjelder integrasjonspunkt 4.2.2 og nyere,
+    når `shutdown` ikke er åpnet i `integrasjonspunkt-local.properties`). Uten `shutdown` kan KOSMOS 5.0.0 ikke stoppe
+    en prosess som KOSMOS 4.0.0 startet
+  - Properties for nedlastingsadressen har fått nye navn. De gamle navnene blir ignorert uten feilmelding:
+    `kosmos.mavenCentral` → `kosmos.java-archive-repository-url`,
+    `kosmos.mavenCentralConnectTimeoutInMs` → `kosmos.java-archive-repository-connect-timeout-in-ms` og
+    `kosmos.mavenCentralReadTimeoutInMs` → `kosmos.java-archive-repository-read-timeout-in-ms`
+  - KOSMOS må nå nedlastingsadressen for å starte integrasjonspunktet, også ved rollback. Et internt speil må tilby
+    `.jar`, `.jar.asc` og `.jar.sha1`
+  - Strengere krav til signatur og nøkkel: signaturer med SHA-1 eller andre svake hash-algoritmer avvises, og det samme
+    gjelder utgåtte og tilbakekalte nøkler. Eksisterende releaser av integrasjonspunktet oppfyller kravene
+
+- Sikkerhet
+  - JAR-filen til integrasjonspunktet verifiseres mot signaturen før hver oppstart, ikke bare ved nedlasting. Endres
+    filen etter oppstart, stoppes integrasjonspunktet
+  - En JAR-fil som har feilet valideringen eller bare er delvis nedlastet, blir aldri startet
+  - Versjonsstrengen i versjonsfilen valideres
+  - KOSMOS-JAR-filen signeres nå automatisk ved release, og signaturen (`.jar.asc`) legges ved releasen. Se
+    [Verifisere signaturen til KOSMOS manuelt](../Introduksjon/last_ned#verifisere-signaturen-til-kosmos-manuelt)
+  - Byggverktøy og unødvendige biblioteker er fjernet fra JAR-filen, og biblioteker som ikke lenger vedlikeholdes, er
+    byttet ut
+
+- Forbedringer og feilrettinger
+  - Oppgradering av integrasjonspunkt 4.2.2 og nyere fungerer igjen, også uten at `shutdown` er åpnet. Når
+    `/manage/shutdown` ikke er tilgjengelig, stopper KOSMOS selv prosessen den startet. Lykkes ikke det, startes ikke
+    den nye versjonen, og det sendes e-post med «Upgrade FAILED» dersom e-postvarsling er satt opp
+  - `kosmos.integrasjonspunkt.autoRefresh=false` fungerer: KOSMOS fortsetter med versjonen som kjører
+  - Kan versjonsfilen ikke hentes, brukes den sist gyldige
+  - Hjemmekatalogen opprettes også når foreldrekatalogene mangler, og KOSMOS sier tydelig fra i loggen når den ikke
+    kan brukes
+  - Versjoner med v-prefiks tolkes riktig
+  - Logging til Logstash virker igjen, og hendelsene inneholder appnavn, versjon, commit og organisasjonsnummer
+
+- Andre ting
+  - Oppgradert til Spring Boot 4
+  - Lisensen er endret til BSD 3-Clause
+  - Oppdaterte avhengigheter
+
 ### KOSMOS 4.0.0
 
 22.04.2026

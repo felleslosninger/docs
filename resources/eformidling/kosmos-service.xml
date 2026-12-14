@@ -9,7 +9,7 @@
   
   <!-- Path to the executable, which should be started -->
   <executable>java</executable>
-    <arguments>-jar %BASE%\kosmos-X.Y.Z.jar --spring.profiles.active=production --spring.config.additional-location=file:%BASE%\integrasjonspunkt-local.properties</arguments>
+    <arguments>-jar %BASE%\kosmos-vX.Y.Z.jar --spring.profiles.active=production --spring.config.additional-location=file:%BASE%\integrasjonspunkt-local.properties</arguments>
   <logpath>%BASE%\kosmos-logs</logpath>
   
   <log mode="roll-by-size">
