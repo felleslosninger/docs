@@ -11,19 +11,19 @@ Last ned Integrasjonspunktet som .jar-fil eller Docker image. Last ned KOSMOS so
 
 ## Integrasjonspunktet
 
-Her finner du alle [release notes og artifakter](https://github.com/felleslosninger/efm-integrasjonspunkt/releases), link til nyeste versjon [v4.4.1](https://github.com/felleslosninger/efm-integrasjonspunkt/releases/tag/v4.4.1).
+Her finner du alle [release notes og artifakter](https://github.com/felleslosninger/efm-integrasjonspunkt/releases), link til nyeste versjon [v4.4.2](https://github.com/felleslosninger/efm-integrasjonspunkt/releases/tag/v4.4.2).
 <br><br>
 
-[**Integrasjonspunkt 4.4.1 (JAR)**](https://github.com/felleslosninger/efm-integrasjonspunkt/packages/2709133?version=v4.4.1)
+[**Integrasjonspunkt 4.4.2 (JAR)**](https://github.com/felleslosninger/efm-integrasjonspunkt/packages/2709133?version=v4.4.2)
 <br>
 Lenke til alle [versjonar](https://github.com/felleslosninger/efm-integrasjonspunkt/packages/2709133/versions)
 
-[**Integrasjonspunktet 4.4.1 (Docker container image)**](https://github.com/felleslosninger/efm-integrasjonspunkt/pkgs/container/efm-integrasjonspunkt/1746064085?tag=v4.4.1)
+[**Integrasjonspunktet 4.4.2 (Docker container image)**](https://github.com/felleslosninger/efm-integrasjonspunkt/pkgs/container/efm-integrasjonspunkt/1770892749?tag=v4.4.2)
 <br>
 Lenke til alle [versjonar](https://github.com/felleslosninger/efm-integrasjonspunkt/pkgs/container/efm-integrasjonspunkt/versions?filters%5Bversion_type%5D=tagged)
 
 ```console
-$ docker pull ghcr.io/felleslosninger/efm-integrasjonspunkt:v4.4.1
+$ docker pull ghcr.io/felleslosninger/efm-integrasjonspunkt:v4.4.2
 ```
 
 Endringslogg finner du [her.](../Oppgradering/endringslogg)
