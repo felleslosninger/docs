@@ -19,6 +19,17 @@ redirect_from:
 ## Integrasjonspunktet
 
 
+## 4.4.2
+
+15.12.2026
+
+- Forbedringer
+  - DPF: utgående melding fra avsender uten SvarUt-konto får status FEIL med en gang ved sending fra køen (ble tidligere forsøkt sendt på nytt til difi.move.queue.maximum-retry-hours var brukt opp)
+  - DPF: forsendelse fra SvarInn med ugyldige verdier meldes som feilet til Fiks istedenfor å bli hentet og feile på nytt ved hver polling, og ugyldige nøkler i ekstraMetadata gjøres om til gyldige navn
+  - DPI og DPH: henting fra hjørne 2 og nhn-adapter prøves én gang til ved «Connection reset»
+  - DPI: forbigående feil ved henting av kvitteringer logges som WARN uten stacktrace
+  - Audit-logg når klienten sletter en conversation via /api/conversations
+
 ## 4.4.1
 
 11.12.2026
