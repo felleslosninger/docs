@@ -19,6 +19,20 @@ redirect_from:
 ## Integrasjonspunktet
 
 
+## 4.4.3
+
+16.12.2026
+
+- Feilretting
+  - Integrasjonspunkt med hver sin database som deler ActiveMQ (f.eks. ett per organisasjon på samme server), henter ikke lenger hverandres meldinger fra køen `nextmove` og DLQ-en. Meldingen ble tidligere stående med status OPPRETTET og ble aldri sendt
+  - Statuskøen (`/api/statuses/peek`): integrasjonspunkt som deler ActiveMQ, leser og fjerner ikke lenger hverandres statuser. Navnet på køen kan settes med `difi.move.queue.status-name` (standard `STATUS`)
+  - **Berører deg som har flere integrasjonspunkt på samme ActiveMQ:** alle må oppgraderes. Eget kønavn eller egen ActiveMQ for hvert integrasjonspunkt anbefales fortsatt, og er nødvendig når de har samme organisasjonsnummer. Meldinger fra et integrasjonspunkt som er tatt ut av drift, eller som lå i køen da `difi.move.org.number` ble endret, må fjernes manuelt
+- Forbedringer
+  - Tydelig feilmelding ved oppstart når keystoren ikke kan leses (f.eks. feil passord, eller privat nøkkel med et annet passord enn keystoren) istedenfor lang stacktrace
+  - Fjernet meldingen HHH90006001 (incubating-setting) fra oppstartsloggen
+- Endret funksjonalitet
+  - `difi.move.org.number` må være nøyaktig 9 sifre, ellers starter ikke integrasjonspunktet (tidligere ble bare lengden sjekket)
+
 ## 4.4.2
 
 15.12.2026
