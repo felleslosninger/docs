@@ -22,6 +22,12 @@ DPoP brukes slik:
 3. Maskinporten validerer at DPoP-headeren er korrekt signert og samsvarer med forespørselen.
 4. Tilgangstokenet som returneres blir bundet til klientens offentlige nøkkel, og kan bare brukes sammen med gyldig DPoP-header.
 
+DPoP er valgfritt for klienten. Med et gyldig DPoP-bevis i token-forespørselen utsteder Maskinporten et DPoP-bundet token (`token_type` `DPoP`). Uten bevis får klienten et vanlig Bearer-token, som før.
+
+DPoP krever ingen endring i klientregistreringen. Det finnes ingen innstilling i selvbetjening, og ingen scope-egenskap, som gjør DPoP påkrevd.
+
+{% include important.html content="Maskinporten håndhever ikke DPoP. Et API som vil ha DPoP-beskyttelse, må selv avvise Bearer-tokens og tokens uten gyldig DPoP-bevis. Se [API-støtte for DPoP](#api-støtte-for-dpop)." %}
+
 <div class="mermaid">
 sequenceDiagram
   participant Klient
@@ -60,9 +66,11 @@ Forespørsler mot API som støtter DPoP må bruke Authorization type DPoP og ink
 
 For at DPoP skal gi full sikkerhet, må også API-ene som tilgangstokenet brukes mot, støtte og validere DPoP-tokenbindingen.
 
+Det er API-et som bestemmer om DPoP er påkrevd. Maskinporten utsteder fortsatt Bearer-tokens for de samme scopene til klienter som ikke sender DPoP-bevis. Et API som godtar Bearer-tokens i tillegg, får ikke beskyttelsen DPoP gir, fordi et stjålet Bearer-token fortsatt kan brukes.
+
 Dette innebærer:
 
-- **Access tokens må være DPoP-bundet**: API-et må forvente at tilgangstokenet kun kan brukes sammen med en gyldig `DPoP`-header i hver forespørsel.
+- **Access tokens må være DPoP-bundet**: API-et må avvise tokens uten `cnf.jkt` og forespørsler med `Authorization: Bearer`, og kreve en gyldig `DPoP`-header i hver forespørsel.
 - **Validering av DPoP-header**: API-et bør verifisere at:
     - JWT-en i `DPoP`-headeren er korrekt signert
     - `htm` og `htu`-feltene stemmer med HTTP-metoden og URL-en til API-kallet
