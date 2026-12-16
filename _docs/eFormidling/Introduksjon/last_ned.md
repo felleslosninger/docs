@@ -11,10 +11,10 @@ Last ned Integrasjonspunktet som .jar-fil eller Docker image. Last ned KOSMOS so
 
 ## Integrasjonspunktet
 
-Her finner du alle [release notes og artifakter](https://github.com/felleslosninger/efm-integrasjonspunkt/releases), link til nyeste versjon [v4.4.2](https://github.com/felleslosninger/efm-integrasjonspunkt/releases/tag/v4.4.2).
+Her finner du alle [release notes og artifakter](https://github.com/felleslosninger/efm-integrasjonspunkt/releases), link til nyeste versjon [v4.4.3](https://github.com/felleslosninger/efm-integrasjonspunkt/releases/tag/v4.4.3).
 <br><br>
 
-[**Integrasjonspunkt 4.4.2 (JAR)**](https://github.com/felleslosninger/efm-integrasjonspunkt/packages/2709133?version=v4.4.2)
+[**Integrasjonspunkt 4.4.3 (JAR)**](https://github.com/felleslosninger/efm-integrasjonspunkt/packages/2709133?version=v4.4.3)
 <br>
 Lenke til alle [versjonar](https://github.com/felleslosninger/efm-integrasjonspunkt/packages/2709133/versions)
 
@@ -23,7 +23,7 @@ Lenke til alle [versjonar](https://github.com/felleslosninger/efm-integrasjonspu
 Lenke til alle [versjonar](https://github.com/felleslosninger/efm-integrasjonspunkt/pkgs/container/efm-integrasjonspunkt/versions?filters%5Bversion_type%5D=tagged)
 
 ```console
-$ docker pull ghcr.io/felleslosninger/efm-integrasjonspunkt:v4.4.2
+$ docker pull ghcr.io/felleslosninger/efm-integrasjonspunkt:v4.4.3
 ```
 
 Endringslogg finner du [her.](../Oppgradering/endringslogg)
