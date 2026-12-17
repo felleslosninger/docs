@@ -57,6 +57,7 @@ Forretningsmeldingen `digital_dpv` er beskrevet under.
 mottak. Les mer på:
 >
 > - [Varsel og eventuelt revarsel for Altinn Digital Post](https://docs.altinn.studio/nb/correspondence/getting-started/developer-guides/notifications/) (ekstern lenke)
+> - [Varsling for vedtak til innbygger](../../Funksjonalitet/vedtak_til_innbygger#varsling), om hva som skjer når mottakeren ikke kan varsles
 >
 > | Lovlige verdier                 | `VarselDPVMedRevarsel` eller `VarselDPVUtenRevarsel` |
 > | Standard verdi                  | `VarselDPVMedRevarsel`                               |

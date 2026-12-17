@@ -127,15 +127,18 @@ Nærmere beskrivelse av de aktuelle meldingstjenestene finnes på:
 
 ## Varsling
 
-Avsenders system mottar statusmeldinger når en melding blir levert. Avsenders system mottar også statusmeldinger ved
-feilsituasjoner og når en melding ikke blir levert innenfor den definerte levetiden. Avsenders system kan varsle
-avsenderen om både vellykkede sendinger og avvik.
+Når en melding kommer fram til Digital Post til Innbyggere eller Altinn Digital Post, kan innbyggeren få varsel om
+den. Varselet går til kontaktinformasjonen innbyggeren har registrert i kontakt- og reservasjonsregisteret.
 
-Ved mottak til Digital Post til Innbyggere kan innbyggeren varsles om mottak av melding. Varsel går til innbyggerens
-registrert kontaktinformasjon i kontakt- og reservasjonsregisteret.
+Innbyggeren kan ikke varsles dersom kontaktinformasjonen mangler eller ikke er oppdatert de siste 18 månedene. Et vedtak
+blir da sendt som fysisk post i stedet, se [Adressere meldinger](#adressere-meldinger). Ved informasjon til innbygger
+blir det ikke sjekket om innbyggeren kan varsles. Meldingen kan derfor gå til Altinn Digital Post også når innbyggeren
+ikke kan varsles, og Altinn publiserer den da uten å sende varsel.
 
-Ved mottak til Altinn Digital Post kan innbyggeren varsles om mottak av melding. Varsel går til innbyggerens
-registrerte kontaktinformasjon i kontakt- og reservasjonsregisteret.
+Avsenders system får statusmeldinger når en melding er levert, når noe feiler, og når en melding ikke er levert innen
+levetiden. Systemet kan bruke dette til å varsle avsenderen om både vellykkede sendinger og avvik. Statusene gjelder
+selve meldingen og ikke varselet til innbyggeren. En melding i Altinn som innbyggeren ikke ble varslet om, får derfor
+status `LEVERT` som vanlig.
 
 ## Forutsetninger
 

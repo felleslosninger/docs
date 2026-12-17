@@ -58,7 +58,8 @@ Tilsvarer [Sende meldinger for vedtak til innbygger](vedtak_til_innbygger#sende-
 
 ## Varsling
 
-Tilsvarer [Varsling for vedtak til innbygger](vedtak_til_innbygger#varsling)
+Infoprosessen sjekker ikke om mottakeren kan varsles. En mottaker uten digital postkasse kan derfor få brevet i Altinn
+uten å bli varslet. Se [Varsling for vedtak til innbygger](vedtak_til_innbygger#varsling).
 
 ## Forutsetninger
 
