@@ -236,6 +236,24 @@ Disse kravene gjelder dersom [vedtak til innbyggere](../Funksjonalitet/vedtak_ti
 5. Verifiser at innholdet i print er som forventet (husk 1.7)
 6. Verifiser at meldingen blir markert som mottatt og etter hvert levert
 
+### Støtter sending til mottaker som har reservert seg mot digital post (MÅ)
+
+1. Fyll inn ønsket metadata for melding (husk 1.7)
+2. Send melding til mottaker som har reservert seg mot digital post i kontakt- og reservasjonsregisteret og har postadresse i Folkeregisteret
+3. Verifiser at meldingen blir markert som sendt
+4. Verifiser at meldingen kommer frem til print
+5. Verifiser at innholdet i print er som forventet (husk 1.7)
+6. Verifiser at meldingen blir markert som mottatt og etter hvert levert
+
+### Støtter sending til mottaker som ikke kan varsles (MÅ)
+
+1. Fyll inn ønsket metadata for melding (husk 1.7)
+2. Send melding til mottaker som ikke har kontaktinformasjon i kontakt- og reservasjonsregisteret og har postadresse i Folkeregisteret
+3. Verifiser at meldingen blir markert som sendt
+4. Verifiser at meldingen kommer frem til print
+5. Verifiser at innholdet i print er som forventet (husk 1.7)
+6. Verifiser at meldingen blir markert som mottatt og etter hvert levert
+
 ### Støtter DPI-utvidelsen "lenke utenfor brev" (KAN)
 
 1. Fyll inn ønsket metadata for melding (husk 1.7)
@@ -268,6 +286,30 @@ Disse kravene gjelder dersom [vedtak til innbyggere](../Funksjonalitet/vedtak_ti
 ### Støtter konfigurasjon av avsenderidentifikator for DPI (BØR)
 
 1. Verifiser at det er mulig å konfigurere avsenderidentifikator for DPI
+
+## Informasjon til innbyggere
+
+Disse kravene gjelder dersom [informasjon til innbygger](../Funksjonalitet/informasjon_til_innbygger) støttes.
+
+### Støtter sending til mottaker med aktiv digital postkasse (MÅ)
+
+1. Fyll inn ønsket metadata for melding (husk 1.7)
+2. Send melding til mottaker som har aktiv digital postkasse
+3. Verifiser at meldingen blir markert som sendt
+4. Verifiser at meldingen kommer frem til DPI
+5. Verifiser at innholdet i DPI er som forventet (husk 1.7)
+6. Verifiser at meldingen blir markert som mottatt og etter hvert levert
+
+### Støtter sending til mottaker uten aktiv digital postkasse (BØR)
+
+1. Fyll inn ønsket metadata for melding (husk 1.7)
+2. Slå opp kapabiliteter for mottaker som ikke har aktiv digital postkasse og har postadresse i Folkeregisteret
+3. Verifiser at mottakeren kan nås med DPV og print, også om mottakeren er reservert mot digital post
+4. Send melding til mottakeren med DPV eller print
+5. Verifiser at meldingen blir markert som sendt
+6. Verifiser at meldingen kommer frem til valgt kanal
+7. Verifiser at innholdet er som forventet (husk 1.7)
+8. Verifiser at meldingen blir markert som mottatt og etter hvert levert
 
 ## Publisering av møte til eInnsyn
 
