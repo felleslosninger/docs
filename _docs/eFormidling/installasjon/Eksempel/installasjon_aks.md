@@ -242,7 +242,7 @@ spec:
         app: ip-staging
     spec:
       containers:
-        - image: ghcr.io/felleslosninger/efm-integrasjonspunkt:v4.4.3
+        - image: ghcr.io/felleslosninger/efm-integrasjonspunkt:v4.4.4
           name: integrasjonspunkt
           resources:
             limits:
