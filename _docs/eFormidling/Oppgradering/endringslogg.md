@@ -19,6 +19,24 @@ redirect_from:
 ## Integrasjonspunktet
 
 
+## 4.4.4
+
+21.12.2026
+
+- Feilretting
+  - DPF: feilet mottak fra SvarInn holder ikke lenger tilkoblingen til SvarInn. Tidligere kunne fem slike feil bruke opp alle tilkoblingene, slik at all henting fra SvarInn feilet med `ConnectionRequestTimeoutException` til integrasjonspunktet ble startet på nytt
+  - DPF: brutt eller ufullstendig nedlasting fra SvarInn lagres ikke lenger som en ufullstendig melding og kvitteres. Forsendelsen hentes på nytt ved neste polling
+  - DPF: tråder blir ikke lenger stående og vente for alltid når mottak fra SvarInn eller sending til SvarUt over SOAP feiler
+  - DPF over REST: fil som arkivmeldingen viser til fra flere dokumentobjekt, sendes én gang til SvarUt (sendingen feilet tidligere med `Pipe closed`). Over SOAP ble filen sendt flere ganger, nå også én gang
+  - DPO: midlertidige filer i `<tmp>/integrasjonspunkt/` blir ikke lenger liggende igjen når mottak fra Altinn feiler
+  - `GET /api/messages/in/pop/{messageId}` der `asic.zip` mangler i databasen, fjerner meldingen fra køen med status FEIL og svarer `404 Not Found` (feilet tidligere med `500` og ble liggende i køen)
+  - Oppslag på meldinger (`GET /api/messages/in` og `/api/messages/out`) skriver ikke lenger meldingene tilbake til databasen. Tidligere kunne oppslaget feile med `ObjectOptimisticLockingFailureException` når en melding ble slettet samtidig, og oppheve låsen fra `peek`
+  - `GET /api/capabilities/{receiverIdentifier}` med en mottaker-id som ServiceRegistry avviser, svarer `400 Bad Request` istedenfor `500 Internal Server Error`
+- Forbedringer
+  - Forbigående feil i planlagte jobber (f.eks. DPF-polling mot SvarInn) logges som WARN uten stacktrace
+  - DPF over REST: tilkobling som SvarUt lukker før svar, logges som WARN uten stacktrace, og meldingen sendes på nytt som før
+  - Lagringsfeil ved opplasting av filer til utgående meldinger rapporteres med den egentlige årsaken istedenfor `Pipe closed`
+
 ## 4.4.3
 
 16.12.2026
