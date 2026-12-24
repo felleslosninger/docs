@@ -172,6 +172,48 @@ Det er for stor tidsforskjell mellom serverklokken vår og deres.
 
 **Løsning:** Sjekk klokken på server, synkroniser ved stort avvik. Vi synkroniserer mot justervesenet.
 
+### Invalid DPoP proof
+
+Feilmelding invalid_dpop_proof betyr at DPoP-beviset i `DPoP`-headeren ikke er gyldig. Se [DPoP]({{site.baseurl}}/docs/Maskinporten/maskinporten_func_dpop) for krav til beviset.
+
+#### MP-500: Invalid DPoP proof
+
+`DPoP`-headeren må inneholde nøyaktig én signert JWT med `typ` `dpop+jwt`.
+
+**Løsning:** Send bare én `DPoP`-header, og sjekk at den ikke er tom, at beviset er en signert JWT, at `typ` er `dpop+jwt`, og at det ikke har `crit`-header.
+
+#### MP-501: Unsupported algorithm
+
+DPoP-beviset er signert med en algoritme som ikke støttes.
+
+**Løsning:** Bruk en av algoritmene i `dpop_signing_alg_values_supported` i metadata-endepunktet.
+
+#### MP-502: Invalid key or signature
+
+`jwk` i headeren mangler, er ugyldig eller inneholder privat nøkkel, eller signaturen stemmer ikke med nøkkelen.
+
+**Løsning:** Legg den offentlige nøkkelen i `jwk` og signer med den tilhørende private nøkkelen. RSA-nøkler må være minst 2048 bit.
+
+#### MP-503: Invalid htm or htu
+
+**Løsning:** `htm` må være `POST`, og `htu` må være url-en til token-endepunktet, f.eks. `https://maskinporten.no/token`.
+
+#### MP-504: Invalid iat
+
+`iat` mangler, eller avviker mer enn 60 sekunder fra Maskinportens klokke.
+
+**Løsning:** Lag et nytt bevis rett før kallet, og sjekk klokken på serveren.
+
+#### MP-505: Missing jti
+
+**Løsning:** Legg en unik `jti` i hvert DPoP-bevis.
+
+#### MP-506: Reused jti
+
+Samme `jti` er brukt før med samme nøkkel.
+
+**Løsning:** Lag et nytt DPoP-bevis med ny `jti` for hvert token-kall.
+
 ### Forbidden
 
 #### MP-250: Consumer has not been granted access to the scope <scope>

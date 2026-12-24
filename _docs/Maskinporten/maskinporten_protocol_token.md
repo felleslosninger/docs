@@ -22,6 +22,7 @@ The client requests a token by passing a [JWT grant]({{site.baseurl}}/docs/Maski
 | --- | --- |
 | Http method | POST |
 | Content-type | application/x-www-form-urlencoded |
+| DPoP | Optional. A DPoP proof that binds the access token to the client's key. See [DPoP]({{site.baseurl}}/docs/Maskinporten/maskinporten_func_dpop) |
 
 
 The following request body attributes shall be used when passing the JWT-grant:
@@ -101,10 +102,16 @@ The token is a JWT with the following structure:
 | client_amr  | How the client authenticated itselft towards Maskinporten  | `virksomhetssertifikat`|
 | consumer | The organization number, in ISO6523 notation, of the organization who is the legal consumer  of the token/API.  This value is always present.  In most cases, this organization will also be the Data Controller according to the GDPR. | see below |
 | scope | A list of scopes the access_token is bound to.   |
-| token_type | Type of token. Only bearer supported. | `Bearer`|
+| token_type | Type of token. `DPoP` if the request had a valid DPoP proof, otherwise `Bearer`. | `Bearer`|
 | exp | Expire - Timestamp when this token should not be trusted any more.  |
 | iat | Timestamp when this token was issued.  |
 | jti | jwt id - unique identifer for a given token  |
+
+If the token is DPoP-bound, the following claim is included:
+
+| claim | value | example |
+| --- | --- | --- |
+| cnf | Contains `jkt`, the SHA-256 JWK thumbprint of the client's DPoP key. The API must check that the DPoP proof is signed with this key. See [DPoP]({{site.baseurl}}/docs/Maskinporten/maskinporten_func_dpop) | `{"jkt": "OeefUqWpmW6-chNNm-iGiQpwa_IJVEzLhmcbSTVdvNs"}` |
 
 If the token is issued from [Skyporten](maskinporten_skyporten.html), the following claim is included:
 
